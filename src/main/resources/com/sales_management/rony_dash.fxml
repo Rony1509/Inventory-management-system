@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="480.0" prefWidth="480.0" style="-fx-background-color:linear-gradient(to bottom right, #e3f2fd, #bbdefb);" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.sales_management.controller.OwnerDashboardController">
+
+    <children>
+        <VBox alignment="CENTER" layoutX="10.0" layoutY="20.0" prefWidth="460.0" spacing="20" style="-fx-background-color:white; -fx-background-radius:15; -fx-padding:20;                      -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 20, 0, 0, 5);">
+
+            <Text style="-fx-fill: #1565c0;" text="Owner Dashboard">
+                <font>
+                    <Font name="Segoe UI Semibold" size="24" />
+                </font>
+            </Text>
+
+            <!-- Buttons -->
+            <Button fx:id="productButton" onAction="#openProductView" styleClass="dashboard-button-blue" text="🛒  Manage Products" textFill="#bf1111" />
+
+            <Button fx:id="customerButton" onAction="#openCustomerView" styleClass="dashboard-button-green" text="👥  Manage Customers" textFill="#1925e3" />
+
+            <Button fx:id="orderButton" onAction="#openOrderView" styleClass="dashboard-button-yellow" text="📦  Manage Orders" textFill="#bf0404" />
+
+            <Button fx:id="salesReportButton" onAction="#openSalesReport" styleClass="dashboard-button-purple" text="📈  Sales Report" textFill="#8a1789" />
+
+            <Button fx:id="employeeButton" onAction="#openEmployeeManagement" styleClass="dashboard-button-red" text="💼  Employee Management" />
+
+            <Separator prefWidth="400.0" />
+
+            <Button fx:id="logoutButton" onAction="#handleLogout" styleClass="dashboard-button-logout" text="🚪  Logout" />
+
+        </VBox>
+    </children>
+</AnchorPane>

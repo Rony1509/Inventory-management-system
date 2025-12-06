@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sales_management.controller.EmployeeDashboardController"
+            prefWidth="900" prefHeight="550"
+            style="-fx-background-color: linear-gradient(to bottom right, #0f172a, #1e293b);">
+
+    <children>
+
+        <!-- Top Navigation Bar -->
+        <HBox spacing="20" alignment="CENTER_LEFT" prefHeight="60" prefWidth="900"
+              style="-fx-background-color: rgba(255, 255, 255, 0.1);
+                     -fx-background-radius: 0 0 20 20;
+                     -fx-border-color: rgba(255, 255, 255, 0.2);
+                     -fx-border-width: 0 0 1 0;">
+            <padding>
+                <Insets top="10" bottom="10" left="30" right="30"/>
+            </padding>
+
+            <Label text="🧑‍💼 Employee Dashboard"
+                   style="-fx-font-size: 22px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: white;" />
+
+            <Region fx:id="spacer" HBox.hgrow="ALWAYS"/>
+
+            <Button fx:id="logoutButton"
+                    text="🚪 Logout"
+                    onAction="#handleLogout"
+                    style="-fx-background-color: transparent;
+                           -fx-text-fill: white;
+                           -fx-font-size: 14px;
+                           -fx-font-weight: bold;
+                           -fx-border-color: white;
+                           -fx-border-radius: 10;
+                           -fx-border-width: 1;"
+                    prefWidth="100" prefHeight="32"/>
+        </HBox>
+
+        <!-- Center Glassmorphic Card -->
+        <VBox alignment="CENTER"
+              layoutX="250" layoutY="100"
+              prefWidth="400" prefHeight="350"
+              spacing="25"
+              style="-fx-background-color: rgba(255,255,255,0.1);
+                     -fx-background-radius: 25;
+                     -fx-border-color: rgba(255,255,255,0.3);
+                     -fx-border-radius: 25;
+                     -fx-padding: 30;
+                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 30, 0, 0, 5);">
+
+            <!-- Section Title -->
+            <Label text="📋 Quick Actions"
+                   style="-fx-font-size: 20px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #f1f5f9;" />
+
+            <!-- Buttons Area -->
+            <VBox spacing="20" alignment="CENTER">
+
+                <Button fx:id="productButton"
+                        text="📦 View Products"
+                        onAction="#openProductView"
+                        prefWidth="280" prefHeight="45"
+                        style="-fx-background-color: #60a5fa;
+                               -fx-text-fill: white;
+                               -fx-font-size: 16px;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 15;" />
+
+                <Button fx:id="customerButton"
+                        text="👥 View Customers"
+                        onAction="#openCustomerView"
+                        prefWidth="280" prefHeight="45"
+                        style="-fx-background-color: #34d399;
+                               -fx-text-fill: white;
+                               -fx-font-size: 16px;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 15;" />
+
+                <Button fx:id="orderButton"
+                        text="🧾 Manage Orders"
+                        onAction="#openOrderView"
+                        prefWidth="280" prefHeight="45"
+                        style="-fx-background-color: #facc15;
+                               -fx-text-fill: #1e293b;
+                               -fx-font-size: 16px;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 15;" />
+
+            </VBox>
+        </VBox>
+
+    </children>
+</AnchorPane>

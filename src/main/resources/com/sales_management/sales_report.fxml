@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- sales_report.fxml (রঙ সহ) -->
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.sales_management.controller.SalesReportController"
+      spacing="12" prefWidth="600" prefHeight="420"
+      style="-fx-background-color:#f7f9fb; -fx-padding:10;">
+
+    <!-- 🔙 Back বাটন (লাল) -->
+    <Button text="Back"
+            onAction="#goBack"
+            style="-fx-background-color:#e55353; -fx-text-fill:white;
+                   -fx-background-radius:6;"/>
+
+    <!-- হেডার -->
+    <Label text="Sales Report"
+           style="-fx-font-size:20px; -fx-font-weight:bold; -fx-text-fill:#2d6a4f;"/>
+
+    <!-- টেবিল -->
+    <TableView fx:id="salesTable" VBox.vgrow="ALWAYS"
+               style="-fx-border-color:#d0d7de;">
+        <columns>
+            <TableColumn fx:id="productColumn"  text="Product Name" prefWidth="200"/>
+            <TableColumn fx:id="priceColumn"    text="Price"        prefWidth="100"/>
+            <TableColumn fx:id="quantityColumn" text="Quantity"     prefWidth="100"/>
+            <TableColumn fx:id="totalColumn"    text="Total"        prefWidth="120"/>
+        </columns>
+    </TableView>
+
+    <!-- গ্র্যান্ড টোটাল -->
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Label text="Grand Total:"
+               style="-fx-font-size:14px; -fx-text-fill:#333;"/>
+        <Label fx:id="grandTotalLabel"
+               style="-fx-font-size:14px; -fx-font-weight:bold; -fx-text-fill:#2d6a4f;"/>
+    </HBox>
+</VBox>

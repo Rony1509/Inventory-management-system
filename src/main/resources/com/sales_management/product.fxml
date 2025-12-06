@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane style="-fx-background-color:linear-gradient(to bottom, #f4f6f8, #e8ebee);" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17.0.12" fx:controller="com.sales_management.controller.ProductController">
+
+    <!-- 🔙 Back Button -->
+    <Button onAction="#goBack" prefHeight="32" prefWidth="80" style="-fx-background-color:#ff6b6b; -fx-text-fill:white;                    -fx-background-radius:8; -fx-font-weight:bold;" text="← Back" AnchorPane.leftAnchor="20" AnchorPane.topAnchor="20" />
+
+    <!-- Dashboard Layout -->
+    <VBox spacing="20" style="-fx-padding:20;" AnchorPane.bottomAnchor="30" AnchorPane.leftAnchor="30" AnchorPane.rightAnchor="30" AnchorPane.topAnchor="70">
+
+        <!-- 🏷️ Title -->
+        <Label style="-fx-font-size:24px; -fx-font-weight:bold;                       -fx-text-fill:#2c3e50;" text="📦 Product Management" textFill="#3106ba" />
+
+        <!-- 🔘 Input Form Card -->
+        <VBox fx:id="formBox" spacing="10" style="-fx-background-color:white; -fx-padding:20;                      -fx-background-radius:12; -fx-border-radius:12;                      -fx-border-color:#dfe6e9; -fx-effect:dropshadow(two-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 5);">
+
+            <TextField fx:id="nameField" promptText="📝 Product Name" style="-fx-background-radius:8;" />
+            <TextField fx:id="descriptionField" promptText="🗒️ Description" style="-fx-background-radius:8;" />
+            <TextField fx:id="priceField" promptText="💰 Price" style="-fx-background-radius:8;" />
+            <TextField fx:id="stockField" promptText="📦 Stock Quantity" style="-fx-background-radius:8;" />
+
+            <!-- Add & Delete Buttons -->
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <Button onAction="#handleAddProduct" prefHeight="36" prefWidth="130" style="-fx-background-color:#4CAF50; -fx-text-fill:white;                                -fx-background-radius:10; -fx-font-weight:bold;" text="➕ Add Product" />
+
+                <Button onAction="#handleDeleteProduct" prefHeight="36" prefWidth="130" style="-fx-background-color:#e74c3c; -fx-text-fill:white;                                -fx-background-radius:10; -fx-font-weight:bold;" text="🗑️ Delete Product" />
+            </HBox>
+        </VBox>
+
+        <!-- 📊 Product Table -->
+        <TableView fx:id="productTable" style="-fx-background-color:white; -fx-border-color:#dfe6e9;                           -fx-background-radius:12; -fx-border-radius:12;                           -fx-effect:dropshadow(two-pass-box, rgba(0,0,0,0.08), 8, 0, 0, 5);" VBox.vgrow="ALWAYS">
+
+            <columns>
+                <TableColumn fx:id="serialColumn" prefWidth="60" text="No." />
+                <TableColumn fx:id="idColumn" prefWidth="70" text="ID" />
+                <TableColumn fx:id="nameColumn" prefWidth="150" text="Name" />
+                <TableColumn fx:id="descColumn" prefWidth="200" text="Description" />
+                <TableColumn fx:id="priceColumn" prefWidth="100" text="Price" />
+                <TableColumn fx:id="stockColumn" prefWidth="100" text="Stock" />
+            </columns>
+        </TableView>
+    </VBox>
+</AnchorPane>

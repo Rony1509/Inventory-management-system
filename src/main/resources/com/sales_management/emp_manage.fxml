@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane style="-fx-background-color: linear-gradient(to bottom right, #fdfbfb, #ebedee);" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17.0.12" fx:controller="com.sales_management.controller.EmployeeManagementController">
+
+    <children>
+
+        <!-- 🔙 Back Button -->
+        <Button onAction="#goBack" style="-fx-background-color: #43a047;                        -fx-text-fill: white;                        -fx-font-weight: bold;                        -fx-padding: 8 16;                        -fx-background-radius: 6;                        -fx-font-size: 14px;" text="⬅ Back" AnchorPane.leftAnchor="20" AnchorPane.topAnchor="20" />
+
+        <!-- Card Container -->
+        <VBox spacing="15" style="-fx-padding: 30;                      -fx-background-color: white;                      -fx-background-radius: 12;                      -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0.3, 0, 4);" AnchorPane.bottomAnchor="30" AnchorPane.leftAnchor="100" AnchorPane.rightAnchor="100" AnchorPane.topAnchor="70">
+
+            <Label style="-fx-font-size: 24px;                           -fx-font-weight: bold;                           -fx-text-fill: #2c3e50;" text="👥 Employee Management" />
+
+            <TextField fx:id="nameField" promptText="Full Name" style="-fx-background-radius: 8;                               -fx-border-radius: 8;                               -fx-border-color: #bbb;                               -fx-padding: 8;                               -fx-font-size: 14px;" />
+
+            <TextField fx:id="phoneField" promptText="Phone Number" style="-fx-background-radius: 8;                               -fx-border-radius: 8;                               -fx-border-color: #bbb;                               -fx-padding: 8;                               -fx-font-size: 14px;" />
+
+            <TextField fx:id="addressField" promptText="Residential Address" style="-fx-background-radius: 8;                               -fx-border-radius: 8;                               -fx-border-color: #bbb;                               -fx-padding: 8;                               -fx-font-size: 14px;" />
+
+            <HBox spacing="10">
+                <Button onAction="#handleAddEmployee" style="-fx-background-color: #1976d2;                                -fx-text-fill: white;                                -fx-font-weight: bold;                                -fx-background-radius: 6;                                -fx-padding: 8 16;                                -fx-font-size: 14px;" text="➕ Add Employee" />
+
+                <Button onAction="#handleDeleteEmployee" style="-fx-background-color: #c62828;                                -fx-text-fill: white;                                -fx-font-weight: bold;                                -fx-background-radius: 6;                                -fx-padding: 8 16;                                -fx-font-size: 14px;" text="❌ Delete Employee" />
+            </HBox>
+
+            <TableView fx:id="employeeTable" style="-fx-background-color: #f5f5f5;                               -fx-border-radius: 8;                               -fx-border-color: #ddd;">
+                <columns>
+                    <TableColumn fx:id="idColumn" prefWidth="80" text="ID" />
+                    <TableColumn fx:id="nameColumn" prefWidth="150" text="Name" />
+                    <TableColumn fx:id="phoneColumn" prefWidth="150" text="Phone" />
+                    <TableColumn fx:id="addressColumn" prefWidth="250" text="Address" />
+                </columns>
+            </TableView>
+
+        </VBox>
+
+    </children>
+</AnchorPane>
